@@ -2,7 +2,6 @@
   padding-block: 10px;
 }
 
-/* Primeira linha com 2 cards e segunda com 3 */
 .news__grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -46,7 +45,6 @@
   line-height: 28.8px;
 }
 
-/* Toda a área do card é clicável */
 .news-card__link::after {
   content: "";
   position: absolute;
@@ -58,7 +56,6 @@
   text-decoration: underline;
 }
 
-/* Faixa com seta, revelada ao passar o mouse */
 .news-card__more {
   position: absolute;
   inset: 100% 0 auto;

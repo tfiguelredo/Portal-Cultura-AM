@@ -1,12 +1,7 @@
-/*
- * Vídeo de fundo do hero (YouTube, sem som e em repetição).
- * A imagem continua visível até o vídeo começar a tocar, e permanece como fundo
- * no celular, com "reduzir movimento" ativo ou se o YouTube não responder.
- */
 (function (Portal) {
   const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com';
   const PLAYING = 1;
-  const REVEAL_DELAY = 3000; // tempo para o YouTube recolher o título do vídeo
+  const REVEAL_DELAY = 3000;
 
   Portal.initHeroVideo = function () {
     const container = document.querySelector('[data-hero-video]');
@@ -15,7 +10,7 @@
     const allowed =
       window.matchMedia('(min-width: 768px)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      window.location.protocol.startsWith('http'); // o YouTube recusa páginas file://
+      window.location.protocol.startsWith('http');
     if (!allowed) return;
 
     const id = container.dataset.heroVideo;

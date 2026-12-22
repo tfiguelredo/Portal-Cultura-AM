@@ -52,7 +52,6 @@ button {
   outline-offset: 2px;
 }
 
-/* Recuo da página que reserva o espaço do menu lateral */
 .page-area {
   padding-inline: var(--page-start) var(--page-end);
 }

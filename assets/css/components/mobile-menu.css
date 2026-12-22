@@ -1,4 +1,3 @@
-/* Menu de tablet e celular, aberto pelo botão do cabeçalho */
 .mobile-menu {
   display: none;
 }
@@ -13,7 +12,6 @@
     max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
     color: var(--color-menu-text);
-    /* A referência usa 66,7% de opacidade; aqui há desfoque para manter a leitura */
     background: rgba(255, 255, 255, 0.667);
     backdrop-filter: blur(10px);
   }

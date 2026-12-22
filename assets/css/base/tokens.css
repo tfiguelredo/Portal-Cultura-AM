@@ -1,6 +1,4 @@
-/* Valores medidos no portal de referência (cultura.am.gov.br). */
 :root {
-  /* Cores institucionais */
   --color-green: #003e15;
   --color-green-overlay: rgba(0, 62, 21, 0.33);
   --color-cream: #f6edc3;
@@ -12,7 +10,6 @@
   --color-footer: #4d4d4d;
   --color-notice-link: #c9f;
 
-  /* Cores das categorias do menu lateral */
   --color-editorias: #6667ab;
   --color-espacos: #dc4111;
   --color-editais: #e2598a;
@@ -20,10 +17,8 @@
   --color-corpos: #58c9d4;
   --color-liceu: #fba612;
 
-  /* Tipografia */
   --font-brand: "Futura PT", Futura, "Century Gothic", sans-serif;
 
-  /* Medidas */
   --sidebar-width: 145px;
   --flyout-width: 230px;
   --content-width: 1140px;
@@ -32,7 +27,6 @@
   --header-height: 65px;
   --gutter: 10px;
 
-  /* Camadas */
   --layer-header-fixed: 10;
   --layer-hero: 11;
   --layer-header: 12;
@@ -41,7 +35,6 @@
   --layer-notice: 60;
 }
 
-/* Tablet e celular: sem menu lateral */
 @media (max-width: 1024px) {
   :root {
     --page-start: 0px;

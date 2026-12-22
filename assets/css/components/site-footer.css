@@ -37,7 +37,6 @@
 .site-footer__contact {
   display: grid;
   gap: 16px;
-  /* Na referência, logo e contato avançam um pouco além da coluna */
   margin-right: -47px;
   font-weight: 200;
   line-height: 24px;
@@ -86,7 +85,6 @@
   padding-inline: 0;
 }
 
-/* Entre 1025px e a largura total, as colunas encolhem proporcionalmente */
 @media (max-width: 1339px) {
   .site-footer__columns {
     grid-template-columns: repeat(3, 1fr) 1.35fr;

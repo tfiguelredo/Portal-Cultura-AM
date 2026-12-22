@@ -20,7 +20,6 @@
   object-fit: cover;
 }
 
-/* O vídeo só aparece quando começa a tocar; até lá, vale a imagem */
 .hero__video {
   overflow: hidden;
   opacity: 0;

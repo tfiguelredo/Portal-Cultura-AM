@@ -1,7 +1,3 @@
-/*
- * Carrossel em laço contínuo: setas, arraste e avanço automático.
- * A quantidade de banners visíveis vem do CSS (--per-view).
- */
 (function (Portal) {
   const SWIPE_DISTANCE = 40;
 
@@ -12,7 +8,6 @@
     const total = slides.length;
     if (total < 2) return;
 
-    // Cópias antes e depois dos originais permitem o laço sem saltos.
     const copy = (slide) => {
       const clone = slide.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
@@ -27,11 +22,10 @@
     let timer = null;
 
     const place = (animate) => {
-      // Medida fracionária: offsetLeft arredonda e desalinharia os banners
       const step = slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
       track.style.transition = animate ? '' : 'none';
       track.style.transform = `translateX(${-index * step}px)`;
-      if (!animate) track.getBoundingClientRect(); // aplica a posição sem animar
+      if (!animate) track.getBoundingClientRect();
       const perView = Number(getComputedStyle(root).getPropertyValue('--per-view')) || 1;
       [...track.children].forEach((slide, i) => {
         slide.inert = i < index || i >= index + perView;
@@ -54,7 +48,7 @@
       moving = true;
       index += direction;
       place(true);
-      setTimeout(settle, 550); // garantia caso transitionend não dispare
+      setTimeout(settle, 550);
     };
 
     const stop = () => { clearInterval(timer); timer = null; };
@@ -73,7 +67,6 @@
     root.addEventListener('focusin', stop);
     root.addEventListener('focusout', () => setTimeout(start));
 
-    // Arraste com toque ou mouse
     let startX = null;
     let dragged = false;
     viewport.addEventListener('pointerdown', (event) => { startX = event.clientX; dragged = false; });

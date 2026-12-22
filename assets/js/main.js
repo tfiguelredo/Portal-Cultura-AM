@@ -1,4 +1,3 @@
-/* Inicializa os componentes. Cada um ignora a página em que não existe. */
 (function (Portal) {
   Portal.initHeader();
   Portal.initMobileMenu();

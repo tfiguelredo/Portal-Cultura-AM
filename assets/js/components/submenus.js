@@ -1,10 +1,3 @@
-/*
- * Submenus do menu lateral e do cabeçalho.
- * Abrir com mouse ou teclado é CSS (:hover e :focus-within). Este script cuida de:
- * - fechar com Esc;
- * - em telas de toque, abrir no primeiro toque e navegar no segundo;
- * - impedir que links "#" levem a página ao topo.
- */
 (function (Portal) {
   Portal.initSubmenus = function () {
     document.querySelectorAll('[data-submenu]').forEach((item) => {

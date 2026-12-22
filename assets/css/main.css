@@ -1,4 +1,3 @@
-/* Ponto de entrada dos estilos. No Laravel, este arquivo pode ser o entry do Vite. */
 @import url("base/tokens.css");
 @import url("base/fonts.css");
 @import url("base/base.css");

@@ -1,4 +1,3 @@
-/* Menu lateral colorido. A cor de cada categoria vem de um modificador. */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -50,7 +49,6 @@
   outline-offset: -4px;
 }
 
-/* Painéis de submenu, com a altura da tela */
 .flyout {
   position: fixed;
   inset: 0 auto 0 var(--sidebar-width);

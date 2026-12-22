@@ -55,7 +55,6 @@
 
 .carousel__arrow .icon {
   font-size: 20px;
-  /* Contorno sutil: a seta clara some sobre os banners brancos */
   filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.45));
 }
 

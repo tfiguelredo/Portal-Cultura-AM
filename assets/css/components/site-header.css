@@ -1,4 +1,3 @@
-/* Cabeçalho: transparente sobre o hero; branco e fixo depois dele (.is-fixed). */
 .site-header {
   --header-color: var(--color-white);
 
@@ -14,7 +13,6 @@
   color: var(--header-color);
 }
 
-/* Fica sob o hero, que o "descobre" ao rolar, como na referência */
 .site-header.is-fixed {
   --header-color: var(--color-green);
 
@@ -37,7 +35,6 @@
   font-weight: 900;
 }
 
-/* Pesquisa */
 .search-form {
   display: flex;
   align-items: center;
@@ -76,7 +73,6 @@
   appearance: none;
 }
 
-/* Navegação principal */
 .main-nav {
   justify-self: end;
 }
@@ -165,7 +161,6 @@
   display: none;
 }
 
-/* A pesquisa só aparece em telas largas, como na referência */
 @media (max-width: 1366px) {
   .site-header {
     grid-template-columns: auto auto;

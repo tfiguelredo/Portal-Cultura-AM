@@ -1,4 +1,3 @@
-/* Barra vertical de ícones: usada por Social Links e Language Selector */
 .side-dock {
   position: fixed;
   right: 1vw;
@@ -67,7 +66,6 @@
     height: 22px;
   }
 
-  /* No celular a referência não exibe o seletor de idiomas */
   .side-dock--language {
     display: none;
   }

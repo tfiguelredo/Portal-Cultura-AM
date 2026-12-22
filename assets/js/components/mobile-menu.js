@@ -1,4 +1,3 @@
-/* Menu de tablet e celular: abre e fecha pelo botão do cabeçalho. */
 (function (Portal) {
   Portal.initMobileMenu = function () {
     const toggle = document.querySelector('[data-menu-toggle]');
