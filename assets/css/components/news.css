@@ -1,0 +1,109 @@
+.news {
+  padding-block: 10px;
+}
+
+/* Primeira linha com 2 cards e segunda com 3 */
+.news__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.news__grid > * {
+  grid-column: span 2;
+}
+
+.news__grid > :nth-child(5n + 1),
+.news__grid > :nth-child(5n + 2) {
+  grid-column: span 3;
+}
+
+.news-card {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.news-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-card__body {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 11px 12px;
+  color: var(--color-white);
+  background: var(--color-green-overlay);
+  backdrop-filter: blur(10px);
+  transition: bottom 0.3s;
+}
+
+.news-card__title {
+  font-size: 24px;
+  font-weight: 200;
+  line-height: 28.8px;
+}
+
+/* Toda a área do card é clicável */
+.news-card__link::after {
+  content: "";
+  position: absolute;
+  inset: -280px 0 -50px;
+}
+
+.news-card__link:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+}
+
+/* Faixa com seta, revelada ao passar o mouse */
+.news-card__more {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding-inline: 20px;
+  background: var(--color-green);
+}
+
+.news-card__more .icon {
+  width: 50px;
+  height: 14px;
+}
+
+.news-card:hover .news-card__body,
+.news-card:focus-within .news-card__body {
+  bottom: 50px;
+}
+
+.news__more {
+  padding: 8px;
+  color: var(--color-green);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+}
+
+.news__more a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .news__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .news__grid > :nth-child(n) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .news__grid {
+    grid-template-columns: 1fr;
+  }
+}

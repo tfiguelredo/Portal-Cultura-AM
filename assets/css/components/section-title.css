@@ -1,0 +1,8 @@
+.section-title {
+  padding: 0 8px 12px;
+  color: var(--color-green);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}

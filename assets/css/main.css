@@ -1,0 +1,19 @@
+/* Ponto de entrada dos estilos. No Laravel, este arquivo pode ser o entry do Vite. */
+@import url("base/tokens.css");
+@import url("base/fonts.css");
+@import url("base/base.css");
+
+@import url("components/site-header.css");
+@import url("components/mobile-menu.css");
+@import url("components/sidebar.css");
+@import url("components/side-dock.css");
+@import url("components/hero.css");
+@import url("components/section-title.css");
+@import url("components/highlights.css");
+@import url("components/news.css");
+@import url("components/radio-player.css");
+@import url("components/service-band.css");
+@import url("components/quick-links.css");
+@import url("components/contact-band.css");
+@import url("components/site-footer.css");
+@import url("components/cookie-notice.css");

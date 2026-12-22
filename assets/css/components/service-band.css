@@ -1,0 +1,33 @@
+.service-band {
+  color: var(--color-white);
+  background: var(--color-green) url("../../img/texturas/verde-onca.png");
+}
+
+.service-band__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.service-band .container {
+  padding-inline: 0;
+}
+
+.service-band__link {
+  display: block;
+  padding: 10px;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.service-band__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .service-band__list {
+    grid-template-columns: 1fr;
+  }
+}

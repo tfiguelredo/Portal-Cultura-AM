@@ -1,0 +1,115 @@
+/* Menu lateral colorido. A cor de cada categoria vem de um modificador. */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: var(--layer-sidebar);
+  width: var(--sidebar-width);
+  color: var(--color-cream);
+}
+
+.sidebar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22vh;
+  padding-top: 8px;
+  background: var(--color-green);
+}
+
+.sidebar__logo img {
+  width: 117px;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sidebar__item {
+  background: var(--item-color);
+  color: var(--item-text, var(--color-cream));
+}
+
+.sidebar__item--editorias { --item-color: var(--color-editorias); --flyout-space: 30px; }
+.sidebar__item--espacos { --item-color: var(--color-espacos); }
+.sidebar__item--editais { --item-color: var(--color-editais); }
+.sidebar__item--cadastro { --item-color: var(--color-cadastro); }
+.sidebar__item--corpos { --item-color: var(--color-corpos); --item-text: var(--color-ink); }
+.sidebar__item--liceu { --item-color: var(--color-liceu); --item-text: var(--color-ink); }
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 13vh;
+  padding: 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.sidebar__link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Painéis de submenu, com a altura da tela */
+.flyout {
+  position: fixed;
+  inset: 0 auto 0 var(--sidebar-width);
+  width: var(--flyout-width);
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  background: var(--item-color);
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.flyout a {
+  display: block;
+  padding: var(--flyout-space, 18px) 20px var(--flyout-space, 18px) 28px;
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.flyout > li:not(:last-child) {
+  border-bottom: 1px solid currentColor;
+}
+
+.flyout a:hover,
+.flyout a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline-offset: -4px;
+}
+
+.flyout--nested {
+  left: calc(var(--sidebar-width) + var(--flyout-width));
+  color: var(--item-color);
+  background: var(--color-cream);
+}
+
+.flyout--nested a {
+  padding: 14px 20px 14px 36px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.flyout.flyout--nested > li {
+  border: 0;
+}
+
+.has-flyout:hover > .flyout,
+.has-flyout:focus-within > .flyout {
+  visibility: visible;
+  opacity: 1;
+}
+
+.has-flyout.is-dismissed > .flyout,
+.has-flyout.is-dismissed .flyout {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+}

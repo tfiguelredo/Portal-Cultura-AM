@@ -1,0 +1,231 @@
+/* Cabeçalho: transparente sobre o hero; branco e fixo depois dele (.is-fixed). */
+.site-header {
+  --header-color: var(--color-white);
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--layer-header);
+  display: grid;
+  grid-template-columns: calc(293px + (100vw - 1440px) * 0.485) calc(281px + (100vw - 1440px) * 0.333) 1fr;
+  align-items: center;
+  height: var(--header-height);
+  padding-left: var(--page-start);
+  padding-right: calc(13px + (100vw - 1440px) * 0.1);
+  color: var(--header-color);
+}
+
+/* Fica sob o hero, que o "descobre" ao rolar, como na referência */
+.site-header.is-fixed {
+  --header-color: var(--color-green);
+
+  position: fixed;
+  z-index: var(--layer-header-fixed);
+  background: var(--color-white);
+}
+
+.site-header__brand {
+  justify-self: end;
+  margin-right: 10px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+.site-header__brand b {
+  font-weight: 900;
+}
+
+/* Pesquisa */
+.search-form {
+  display: flex;
+  align-items: center;
+  height: 45px;
+  margin-left: 10px;
+  margin-right: -10px;
+  background: var(--color-field);
+  border-radius: 16px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+.search-form__button {
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 15px;
+  color: var(--color-ink);
+  background: none;
+  border: 0;
+  opacity: 0.6;
+}
+
+.search-form__button .icon {
+  font-size: 20px;
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 15px;
+  color: var(--color-ink);
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  font-size: 15px;
+  appearance: none;
+}
+
+/* Navegação principal */
+.main-nav {
+  justify-self: end;
+}
+
+.main-nav__list {
+  display: flex;
+  gap: 8px;
+}
+
+.main-nav__item {
+  position: relative;
+}
+
+.main-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.3s;
+}
+
+.main-nav__link .icon {
+  width: 13px;
+  height: 20px;
+}
+
+.main-nav__link:hover,
+.main-nav__link:focus-visible,
+.main-nav__link.is-current,
+.main-nav__item:focus-within > .main-nav__link,
+.main-nav__item:hover > .main-nav__link {
+  color: var(--color-white);
+  background: var(--color-green);
+}
+
+.main-nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: 165px;
+  padding-top: 6px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.main-nav__item:hover > .main-nav__submenu,
+.main-nav__item:focus-within > .main-nav__submenu {
+  visibility: visible;
+  opacity: 1;
+}
+
+.main-nav__item.is-dismissed > .main-nav__submenu {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.main-nav__submenu ul {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.667);
+  border-radius: 12px;
+}
+
+.main-nav__submenu a {
+  display: block;
+  padding: 8px 6px;
+  color: var(--color-menu-text);
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.main-nav__submenu a:hover,
+.main-nav__submenu a:focus-visible {
+  color: var(--color-white);
+  background: var(--color-green);
+}
+
+.site-header__toggle {
+  display: none;
+}
+
+/* A pesquisa só aparece em telas largas, como na referência */
+@media (max-width: 1366px) {
+  .site-header {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 14px;
+    padding-left: max(169px, calc(169px + (100vw - 1173px) * 0.355));
+    padding-right: 0;
+  }
+
+  .search-form {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .main-nav__link {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px 0 21px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .site-header__brand {
+    margin: 0;
+  }
+
+  .site-header__toggle {
+    display: flex;
+    padding: 7px;
+    color: inherit;
+    background: none;
+    border: 0;
+  }
+
+  .site-header__toggle .icon {
+    width: 27px;
+    height: 31px;
+  }
+
+  .site-header__toggle .icon--close,
+  .site-header__toggle[aria-expanded="true"] .icon--open {
+    display: none;
+  }
+
+  .site-header__toggle[aria-expanded="true"] .icon--close {
+    display: block;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header__brand {
+    font-size: 26px;
+  }
+}

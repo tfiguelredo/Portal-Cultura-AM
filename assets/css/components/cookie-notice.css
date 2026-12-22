@@ -1,0 +1,65 @@
+.cookie-notice {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--layer-notice);
+  padding: 42px 16px 56px;
+  color: var(--color-white);
+  background: var(--color-editorias) url("../../img/texturas/lilas-indigena.png");
+  box-shadow: 2px 8px 23px 3px rgba(0, 0, 0, 0.2);
+}
+
+.cookie-notice__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 65px;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.cookie-notice__text {
+  max-width: 896px;
+}
+
+.cookie-notice__text p + p {
+  margin-top: 15px;
+}
+
+.cookie-notice__text a {
+  color: var(--color-notice-link);
+}
+
+.cookie-notice__button {
+  padding: 12px 24px;
+  color: var(--color-white);
+  background: var(--color-green);
+  border: 0;
+  border-radius: 3px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .cookie-notice {
+    padding: 58px 26px;
+  }
+
+  .cookie-notice__inner {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cookie-notice {
+    padding: 74px 26px;
+  }
+
+  .cookie-notice__inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .cookie-notice__button {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,74 @@
+/* Barra vertical de ícones: usada por Social Links e Language Selector */
+.side-dock {
+  position: fixed;
+  right: 1vw;
+  z-index: var(--layer-dock);
+  width: 43px;
+  padding: 9px 5px 8px 8px;
+  background: var(--color-green);
+  border-radius: 15px;
+}
+
+.side-dock--social { top: 9vh; }
+.side-dock--language { top: 42vh; }
+
+.side-dock__list {
+  display: grid;
+  gap: 8.5px;
+}
+
+.side-dock__link {
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.side-dock__link:hover {
+  transform: scale(1.1);
+}
+
+.side-dock__link img {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 1024px) {
+  .side-dock {
+    right: 0;
+    width: 37px;
+    padding: 4px 6px 4px 7px;
+  }
+
+  .side-dock--social { top: 20vh; }
+  .side-dock--language { top: 56vh; }
+
+  .side-dock__list {
+    gap: 7px;
+  }
+
+  .side-dock__link img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .side-dock {
+    width: 34px;
+    padding: 4px 6px;
+  }
+
+  .side-dock__list {
+    gap: 12px;
+  }
+
+  .side-dock__link img {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* No celular a referência não exibe o seletor de idiomas */
+  .side-dock--language {
+    display: none;
+  }
+}

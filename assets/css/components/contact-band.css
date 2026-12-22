@@ -1,0 +1,60 @@
+.contact-band {
+  color: var(--color-white);
+  background: var(--color-green) url("../../img/texturas/verde-onca.png");
+}
+
+.contact-band__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 48px;
+  min-height: 62px;
+  padding: 10px 0 4px 60px;
+}
+
+.contact-band__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-band__link:hover {
+  text-decoration: underline;
+}
+
+.contact-band__link img {
+  width: 36px;
+  height: 36px;
+}
+
+.contact-band__short {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .contact-band__list {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-band__list {
+    flex-wrap: nowrap;
+    gap: 9px;
+    min-height: 70px;
+    padding: 10px 10px 10px 27px;
+  }
+
+  .contact-band__link {
+    gap: 5px;
+  }
+
+  .contact-band__link img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-band__short { display: inline; }
+  .contact-band__long { display: none; }
+}

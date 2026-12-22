@@ -1,0 +1,60 @@
+.hero {
+  position: relative;
+  z-index: var(--layer-hero);
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-green);
+}
+
+.hero__image,
+.hero__video {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* O vídeo só aparece quando começa a tocar; até lá, vale a imagem */
+.hero__video {
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+
+.hero__video.is-playing {
+  opacity: 1;
+}
+
+.hero__video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  max-width: none;
+  height: max(100vh, 56.25vw);
+  border: 0;
+  transform: translate(-50%, -50%);
+}
+
+.hero__content {
+  position: relative;
+  padding-inline: var(--page-start) var(--page-end);
+}
+
+.hero__logo {
+  width: 300px;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .hero__logo {
+    width: 186px;
+  }
+}

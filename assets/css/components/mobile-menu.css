@@ -1,0 +1,53 @@
+/* Menu de tablet e celular, aberto pelo botão do cabeçalho */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-menu.is-open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    color: var(--color-menu-text);
+    /* A referência usa 66,7% de opacidade; aqui há desfoque para manter a leitura */
+    background: rgba(255, 255, 255, 0.667);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.mobile-menu a,
+.mobile-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu summary .icon {
+  width: 10px;
+  height: 16px;
+}
+
+.mobile-menu details ul a {
+  padding-left: 36px;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a:focus-visible,
+.mobile-menu summary:hover,
+.mobile-menu details[open] > summary {
+  color: var(--color-white);
+  background: var(--color-green);
+}
